@@ -26,13 +26,13 @@
   "dependencies": {
     "canvas-txt": "4.1.1",
     "excalibur": "0.31.0",
-    "vitest": "^4.0.16"
+    "vitest": "4.1.12"
   },
   "devDependencies": {
-    "@playwright/test": "^1.49.1",
-    "@types/node": "^22.10.2",
-    "jsdom": "^27.4.0",
-    "typescript": "5.9.3",
-    "vite": "6.4.1"
+    "@playwright/test": "1.49.1",
+    "@types/node": "22.10.2",
+    "jsdom": "27.4.0",
+    "typescript": "6.0.3",
+    "vite": "6.4.6"
   }
 }
