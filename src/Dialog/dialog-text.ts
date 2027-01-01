@@ -1,4 +1,4 @@
-import { ScreenElement, Color, ActorArgs, Engine } from 'excalibur';
+import { ScreenElement, Color, Engine, ActorOptions } from 'excalibur';
 import { TypeWriter, TypeWriterConfig } from "./typewriter";
 import { conley, DialogEvents, TypeWriterEvents } from '../Events/eventTypes';
 import { DialogAdvanced, DialogAdvancing } from '../Events/events';
@@ -19,7 +19,7 @@ export class DialogText extends ScreenElement {
   private _currentIndex: number = 0;
   scrollToNextMessage: boolean = false;
 
-  constructor(config: DialogTextConfig & ActorArgs) {
+  constructor(config: DialogTextConfig & ActorOptions) {
     super({ ...config });
     this.textSpeed = config.textSpeed ?? 25;
     this.textSize = config.textSize ?? 16;
