@@ -37,7 +37,7 @@
     "vitest": "4.1.12"
   },
   "devDependencies": {
-    "@playwright/test": "1.49.1",
+    "@playwright/test": "1.55.1",
     "@types/node": "22.10.2",
     "jsdom": "27.4.0",
     "oxfmt": "0.85.0",
