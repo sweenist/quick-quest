@@ -1,4 +1,4 @@
-import { ActorArgs, ScreenElement, Sprite, SpriteSheet, Vector } from "excalibur";
+import { ActorOptions, ScreenElement, Sprite, SpriteSheet, Vector } from "excalibur";
 import { conley, DialogEvents } from "../Events/eventTypes";
 import { DialogPlacement } from "../types";
 import { PortraitConfig } from "../Actors/verbal-actor";
@@ -9,7 +9,7 @@ export class DialogPortrait extends ScreenElement {
   sprite: Sprite;
   placement: DialogPlacement;
 
-  constructor(config: PortraitConfig & ActorArgs) {
+  constructor(config: PortraitConfig & ActorOptions) {
     super({ width: config.imageWidth, height: config.imageHeight ?? config.imageWidth, scale: config.scale });
     this.portraitGraphic = config.image;
     this.pos = config.pos ?? Vector.Zero;

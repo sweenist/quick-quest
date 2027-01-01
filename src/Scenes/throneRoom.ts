@@ -24,7 +24,7 @@ export class ThroneRoom extends BaseLevel {
     this.tileMap.tiles.forEach((tile) => {
       const tileVal = config.room[tile.y][tile.x];
       if (tileVal === 1) {
-        tile.solid = true;
+        tile.isSolid = true;
         tile.addGraphic(new Rectangle({
           width: tile.width,
           height: tile.height,

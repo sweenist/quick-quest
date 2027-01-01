@@ -91,7 +91,7 @@ export class Player extends Actor {
     const tileMap = this.scene?.entities.find((c) => c instanceof TileMap);
     const targetTile = tileMap?.getTileByPoint(target);
 
-    if (targetTile && targetTile.solid)
+    if (targetTile && targetTile.isSolid)
       return false;
 
     if (this.scene?.actors.some((actor) => actor.pos.equals(target)))

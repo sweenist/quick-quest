@@ -1,4 +1,4 @@
-import { Actor, ActorArgs, SpriteSheet, Vector } from "excalibur"
+import { Actor, ActorOptions, SpriteSheet, Vector } from "excalibur"
 import { DialogPlacement } from "../types";
 
 export interface IDialogable {
@@ -29,7 +29,7 @@ interface VerbalActorArgs {
 export class VerbalActor extends Actor implements IDialogable {
   dialog: DialogScenario[];
 
-  constructor(config: VerbalActorArgs & ActorArgs) {
+  constructor(config: VerbalActorArgs & ActorOptions) {
     super({ ...config });
 
     this.dialog = config.dialog;

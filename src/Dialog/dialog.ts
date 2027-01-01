@@ -1,5 +1,5 @@
 import {
-  ActorArgs,
+  ActorOptions,
   Engine,
   ImageSource,
   Keys,
@@ -89,7 +89,7 @@ export class Dialog extends ScreenElement {
 
 
 
-  constructor(config: DialogConfig & ActorArgs) {
+  constructor(config: DialogConfig & ActorOptions) {
     const dialogWidth = Dialog.getDialogWidth(config.screen, config.margin ?? 0)
 
     super({ ...config, });

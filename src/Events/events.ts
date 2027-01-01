@@ -12,7 +12,7 @@ export class InteractionStartEvent extends GameEvent<Player, VerbalActor> {
   }
 }
 export class InteractionCompleteEvent extends GameEvent<Player> {
-  constructor(self: Player) {
+  constructor() {
     super();
   }
 }
@@ -26,13 +26,13 @@ export class ShowDialogEvent extends GameEvent<Actor, VerbalActor> {
 }
 
 export class UserAdvanceEvent extends GameEvent<Actor> {
-  constructor(self: Actor) {
+  constructor() {
     super();
   }
 }
 
 export class CloseDialogEvent extends GameEvent<Actor> {
-  constructor(self: Actor) {
+  constructor() {
     super();
   }
 }
