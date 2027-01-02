@@ -17,7 +17,7 @@ import { DialogPortrait } from "./dialog-portrait";
 import { DialogText } from "./dialog-text";
 import { DialogPlacement } from "../types";
 import { AdvanceMarker } from "./advance-marker";
-import { ShowDialogEvent, TypingForceComplete } from "../Events/events";
+import { CloseDialogEvent, ShowDialogEvent, TypingForceComplete } from "../Events/events";
 import { questState } from "../Game/quest-state";
 
 const destinationConfig = {
@@ -184,7 +184,7 @@ export class Dialog extends ScreenElement {
         this.frameState = "shrinking";
         this.text.close();
         this.removeAllChildren();
-        conley.emit(DialogEvents.CloseDialog);
+        conley.emit(DialogEvents.CloseDialog, new CloseDialogEvent(this));
       } else {
         conley.emit(DialogEvents.UserAdvance);
         conley.emit(TypeWriterEvents.TypingForceComplete, new TypingForceComplete());

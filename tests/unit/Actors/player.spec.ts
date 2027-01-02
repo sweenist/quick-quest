@@ -1,6 +1,8 @@
 import { expect, describe, it } from 'vitest';
 import { Keys, TileMap, Vector } from 'excalibur';
 import { Player } from '../../../src/Actors/player';
+import { conley, DialogEvents } from '../../../src/Events/eventTypes';
+import { CloseDialogEvent } from '../../../src/Events/events';
 
 const MOVE_DELTA = 16;
 
@@ -20,9 +22,10 @@ class FakeTileMap extends TileMap {
     super({ rows: 1, columns: 1, tileWidth: 16, tileHeight: 16 } as any);
   }
 
-  // Excalibur's API uses getTileByPoint in Player.canTravel; return a tile-like object when solid
+  // Excalibur 1.0 uses getTileByPoint in Player.canTravel.
   getTileByPoint(_: Vector) {
-    return this.solid ? { solid: true } : null;
+    void _;
+    return this.solid ? { isSolid: true } : null;
   }
 }
 
@@ -82,5 +85,15 @@ describe('player', () => {
 
     expect(player.destination.x).toBe(player.pos.x);
     expect(player.destination.y).toBe(player.pos.y);
+  });
+
+  it('should unlock movement when the dialog closes', () => {
+    const player = new Player();
+    player.onInitialize({} as any);
+    player.isLocked = true;
+
+    conley.emit(DialogEvents.CloseDialog, new CloseDialogEvent(player));
+
+    expect(player.isLocked).toBe(false);
   });
 });

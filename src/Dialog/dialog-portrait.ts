@@ -19,7 +19,7 @@ export class DialogPortrait extends ScreenElement {
   }
 
   get normalizedWidth() {
-    return this.width / this.scale.x;
+    return this.width;
   }
 
   onInitialize(engine: ex.Engine): void {

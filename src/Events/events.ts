@@ -32,8 +32,9 @@ export class UserAdvanceEvent extends GameEvent<Actor> {
 }
 
 export class CloseDialogEvent extends GameEvent<Actor> {
-  constructor() {
+  constructor(self: Actor) {
     super();
+    this.target = self;
   }
 }
 
